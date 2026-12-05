@@ -15,7 +15,7 @@ REPO_ROOT = APP_DIR.parent
 sys.path.append(str(REPO_ROOT / "data"))
 import preprocessor  # noqa: E402
 
-MODEL_PATH = APP_DIR / "model.joblib"
+MODELS_DIR = APP_DIR / "models"
 PERSONAS_PATH = APP_DIR / "personas.json"
 
 # Cost model: repaid loan earns $2,000, default loses $8,000 -> breakeven PD = 20%.
@@ -27,10 +27,16 @@ DATE_COLS = ["date_decision", "birth_259D", "prev_approval_date_min", "prev_appr
 CATEGORY_COLS = ["education_927M", "maritalstatus_703M", "description_5085714M", "classificationofcontr_13M"]
 
 
-# Load the preprocessor + model bundle once and reuse it across reruns.
+# Load one model bundle once per file and reuse it across reruns.
 @st.cache_resource
-def load_bundle():
-    return joblib.load(MODEL_PATH)
+def load_bundle(file_name: str):
+    return joblib.load(MODELS_DIR / file_name)
+
+
+# Validation results for all five models, written by model/train_models.py.
+@st.cache_data
+def load_metrics():
+    return json.loads((MODELS_DIR / "metrics.json").read_text())
 
 
 # Load the example applicants once.
@@ -63,8 +69,14 @@ def money(value: float) -> str:
 st.title("Second-Look Lending: Default Risk Demo")
 st.caption("Example applicants are built from group averages of synthetic data, not real people.")
 
-bundle = load_bundle()
+metrics = load_metrics()
+st.sidebar.header("Model")
+model_name = st.sidebar.selectbox("Algorithm", [m["model"] for m in metrics])
+chosen = next(m for m in metrics if m["model"] == model_name)
+
+bundle = load_bundle(chosen["file"])
 prep, model = bundle["preprocessor"], bundle["model"]
+st.caption(f"Model: **{model_name}** · validation AUC {chosen['auc']:.3f} (draft)")
 personas = load_personas()
 
 # --- Applicant ---------------------------------------------------------
@@ -116,3 +128,10 @@ with st.expander("All applicant fields"):
         "value": ["" if v is None else str(v) for v in values.values()],
     })
     st.dataframe(fields, hide_index=True)
+
+# --- Model comparison -------------------------------------------------
+st.subheader("Model comparison (validation weeks 80-91)")
+st.caption("Same features, split and scoring for all five. Thin-file actual default rate: "
+           f"{metrics[0]['actual_thin']:.1%}.")
+table = pd.DataFrame(metrics).drop(columns=["file"]).set_index("model")
+st.dataframe(table[["auc", "auc_est", "auc_thin", "brier", "mean_pd_thin", "fit_seconds"]])
