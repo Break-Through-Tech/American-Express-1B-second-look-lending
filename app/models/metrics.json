@@ -1,0 +1,72 @@
+[
+  {
+    "model": "LightGBM",
+    "auc": 0.7679,
+    "brier": 0.1226,
+    "log_loss": 0.3925,
+    "auc_est": 0.7941,
+    "mean_pd_est": 0.1643,
+    "actual_est": 0.1631,
+    "auc_thin": 0.7064,
+    "mean_pd_thin": 0.2544,
+    "actual_thin": 0.1981,
+    "fit_seconds": 9.3,
+    "file": "lightgbm.joblib"
+  },
+  {
+    "model": "XGBoost",
+    "auc": 0.7676,
+    "brier": 0.1227,
+    "log_loss": 0.3926,
+    "auc_est": 0.7937,
+    "mean_pd_est": 0.1639,
+    "actual_est": 0.1631,
+    "auc_thin": 0.7063,
+    "mean_pd_thin": 0.254,
+    "actual_thin": 0.1981,
+    "fit_seconds": 8.6,
+    "file": "xgboost.joblib"
+  },
+  {
+    "model": "CatBoost",
+    "auc": 0.7671,
+    "brier": 0.1227,
+    "log_loss": 0.393,
+    "auc_est": 0.7926,
+    "mean_pd_est": 0.1645,
+    "actual_est": 0.1631,
+    "auc_thin": 0.7069,
+    "mean_pd_thin": 0.2548,
+    "actual_thin": 0.1981,
+    "fit_seconds": 10.5,
+    "file": "catboost.joblib"
+  },
+  {
+    "model": "Random Forest",
+    "auc": 0.7643,
+    "brier": 0.1233,
+    "log_loss": 0.3951,
+    "auc_est": 0.7909,
+    "mean_pd_est": 0.1648,
+    "actual_est": 0.1631,
+    "auc_thin": 0.707,
+    "mean_pd_thin": 0.2604,
+    "actual_thin": 0.1981,
+    "fit_seconds": 45.8,
+    "file": "random_forest.joblib"
+  },
+  {
+    "model": "Logistic Regression",
+    "auc": 0.7597,
+    "brier": 0.1242,
+    "log_loss": 0.3982,
+    "auc_est": 0.7856,
+    "mean_pd_est": 0.1626,
+    "actual_est": 0.1631,
+    "auc_thin": 0.708,
+    "mean_pd_thin": 0.262,
+    "actual_thin": 0.1981,
+    "fit_seconds": 8.9,
+    "file": "logistic_regression.joblib"
+  }
+]
