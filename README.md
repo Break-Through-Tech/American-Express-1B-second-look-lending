@@ -11,7 +11,7 @@
 | James Shaw       | @jimxshaw     | Data Squashing, Data pipeline integration, Model Building                |
 | Lauren Kim       | @laurenyk     | EDA                                                                      |
 | Nitya Konduru    | @nityak8      | Data Preprocessing, Data Cleaning                                        |
-| Kelly Garcia     | @kelly2377    | Data Exploration, Data Cleaning                                          |
+| Kelly Garcia     | @kelly2377    | Data Exploration, Data Cleaning, Model Training                          |
 | Angela Mashuryan | @angelam118   | Data Exploration, Model Building                                         |
 | Samiha Haque     | @samiha3231   | Data Exploration, Feature Engineering, EDA, Model Training               |
 ---
