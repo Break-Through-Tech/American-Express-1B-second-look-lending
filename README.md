@@ -14,7 +14,7 @@ We use machine learning to predict each loan applicant's risk of default and tur
 |------------------|---------------|--------------------------------------------------------------------------|
 | Christopher Chow | @CC-001-CC    | Data Squashing, Model Training                                           |
 | James Shaw       | @jimxshaw     | Data Squashing, Data pipeline integration, Streamlit App deployment      |
-| Lauren Kim       | @laurenyk     | EDA                                                                      |
+| Lauren Kim       | @laurenyk     | EDA, Data Cleaning, Documentation                                        |
 | Nitya Konduru    | @nityak8      | Data Preprocessing, Data Cleaning                                        |
 | Kelly Garcia     | @kelly2377    | Data Exploration, Data Cleaning, Model Training                          |
 | Angela Mashuryan | @angelam118   | Data Exploration, Model Building                                         |
